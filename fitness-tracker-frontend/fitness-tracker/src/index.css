@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 247 245 241;
+  --surface: 255 255 255;
+  --surface-2: 243 241 236;
+  --border: 227 223 216;
+  --text: 14 17 22;
+  --text-muted: 100 108 120;
+  --ember: 255 100 82;
+  --tide: 31 184 151;
+}
+
+.dark {
+  --bg: 14 17 22;
+  --surface: 23 27 33;
+  --surface-2: 31 36 43;
+  --border: 51 58 67;
+  --text: 245 246 247;
+  --text-muted: 155 163 175;
+  --ember: 255 100 82;
+  --tide: 52 216 176;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.font-tabular {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect reduced-motion preferences everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Visible keyboard focus ring, consistent across the app */
+:focus-visible {
+  outline: 2px solid rgb(var(--ember));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
